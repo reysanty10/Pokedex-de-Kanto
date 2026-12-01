@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokédex Kanto (1 - 151)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Pokédex de Kanto</h1>
+    <p class="subtitle">Primeros 151 Pokémon con datos de PokeAPI</p>
+    <div class="controls">
+      <!-- Filtro de tipos -->
+      <select id="type-filter" aria-label="Filtrar por tipo">
+        <option value="all">Todos los tipos</option>
+      </select>
+      <!-- Buscador -->
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Buscar por nombre o número (ej. bulbasaur, 25)..."
+        aria-label="Buscar Pokémon"
+      />
+      <!-- Filtro de stats -->
+      <select id="stat-sort" aria-label="Ordenar por estadística">
+        <option value="id">Orden: Número (#1 - #151)</option>
+        <option value="hp">Stat: HP</option>
+        <option value="attack">Stat: Attack</option>
+        <option value="defense">Stat: Defense</option>
+        <option value="special-attack">Stat: Special Attack</option>
+        <option value="special-defense">Stat: Special Defense</option>
+        <option value="speed">Stat: Speed</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <p id="status-message" class="status-message">Cargando los 151 Pokémon de Kanto...</p>
+    <section id="pokedex-grid" class="pokedex-grid" aria-live="polite"></section>
+  </main>
+
+  <!-- Modal de detalle -->
+  <dialog id="pokemon-modal" class="modal">
+    <div id="modal-content" class="modal-content"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
