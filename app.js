@@ -226,3 +226,16 @@ typeFilter.addEventListener("change", applyFilters);
 statSort.addEventListener("change", applyFilters);
 
 fetchKantoPokemon();
+
+
+const resetFiltersBtn = document.getElementById("reset-filters");
+function resetFilters() {
+  searchInput.value = "";
+  typeFilter.value = "all";
+  statSort.value = "id";
+  applyFilters();
+}
+resetFiltersBtn.addEventListener("click", resetFilters);
+const hasActiveFilters =
+    query !== "" || selectedType !== "all" || sortBy !== "id";
+  resetFiltersBtn.disabled = !hasActiveFilters;

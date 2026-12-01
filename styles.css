@@ -1,5 +1,5 @@
 :root {
-  --bg: #0f172a;
+  --bg: #0f172aec;
   --card-bg: #1e293b;
   --text: #f8fafc;
   --muted: #94a3b8;
@@ -285,7 +285,6 @@ body {
   display: block;
   margin: 0 auto 1rem;
 }
-
 .modal-meta {
   display: flex;
   justify-content: space-around;
@@ -294,4 +293,27 @@ body {
   padding: 0.75rem;
   margin: 1rem 0;
   font-size: 0.9rem;
+}
+
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.reset-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, var(--card-bg));
+}
+
+.reset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
